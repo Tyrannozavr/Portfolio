@@ -1,0 +1,18 @@
+[Unit]
+Description=Portfolio tyrannozavr.ru API (POST /api/lead only; страницы — статика nginx)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/Portfolio
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3010
+EnvironmentFile=-/opt/Portfolio/.env
+ExecStart=/usr/bin/node .output/server/index.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

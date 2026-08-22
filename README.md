@@ -49,12 +49,19 @@ pnpm build
 pnpm preview
 ```
 
-Статическая генерация (без серверного API формы):
+### Статический сайт (prod, без рендера на каждый запрос)
+
+Страницы собираются один раз; nginx отдаёт файлы с диска. Node нужен **только** для `POST /api/lead`.
 
 ```bash
 pnpm generate
+# или выкладка:
+bash deploy/publish-static.sh /var/www/tyrannozavr
+# удалённо:
+DEPLOY_HOST=ridewise-avito bash deploy/publish-static.sh
 ```
 
-Для продакшена с формой нужен `pnpm build` (Node-сервер / Nitro).
+Host nginx: `deploy/nginx/host-tyrannozavr.static.conf`  
+Systemd API: `deploy/portfolio-api.service` (порт `3010`, каталог `/opt/Portfolio`).
 
 > Если `npm install` падает с ошибкой arborist — используйте `pnpm` (уже указан в `packageManager`).
